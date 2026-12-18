@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parollar Ombori — v3 (AES-256)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Parollar Ombori</h1>
+
+    <!-- Kirish oynasi -->
+    <div id="login-box" class="card">
+      <h2 id="login-title">Asosiy parol</h2>
+      <input type="password" id="master-input" placeholder="Master parolni kiriting" />
+      <button onclick="kirish()">Kirish / Yaratish</button>
+      <p id="login-error" class="error"></p>
+    </div>
+
+    <!-- Asosiy oyna -->
+    <div id="vault-box" class="card hidden">
+      <div class="top-bar">
+        <span>🛡️ AES-256 shifrlangan</span>
+        <div class="actions">
+          <button class="small secondary" onclick="eksportFayl()">Eksport</button>
+          <button class="small secondary" onclick="document.getElementById('import-file').click()">Import</button>
+          <button class="small danger" onclick="chiqish()">Chiqish</button>
+        </div>
+      </div>
+
+      <!-- Yashirin fayl tanlagich (Import uchun) -->
+      <input type="file" id="import-file" accept=".json" class="hidden" onchange="importFayl(event)" />
+
+      <!-- Qidiruv -->
+      <input type="text" id="search-input" placeholder="🔍 Ilova yoki login bo'yicha qidirish..." oninput="chizish()" />
+
+      <!-- Yangi yozuv formasi -->
+      <div class="form">
+        <input type="text" id="app-name" placeholder="Ilova yoki sayt nomi" />
+        <input type="text" id="app-login" placeholder="Login / Email" />
+
+        <div class="pass-row">
+          <input type="text" id="app-pass" placeholder="Parol" oninput="yangilaKuchIndikator()" />
+          <button type="button" class="small secondary" onclick="tugmaParolYarat()">Generatsiya</button>
+        </div>
+
+        <div class="strength-wrap">
+          <div id="strength-bar" class="strength-bar"></div>
+        </div>
+        <div id="strength-text" class="strength-text">Parol kuchi: kiritilmagan</div>
+
+        <button onclick="qoshish()">+ Saqlash</button>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+      <ul id="password-list"></ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
